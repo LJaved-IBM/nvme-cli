@@ -736,6 +736,8 @@ int fabrics_discovery(const char *desc, int argc, char **argv, bool connect)
 	__cleanup_nvme_global_ctx struct libnvme_global_ctx *ctx = NULL;
 	int ret;
 	struct nvmf_args fa = { .subsysnqn = NVME_DISC_SUBSYS_NAME };
+	__cleanup_free char *traddr = NULL;
+	__cleanup_free char *host_traddr = NULL;
 	char *device = NULL;
 	bool force = false;
 	bool nbft = false, nonbft = false;
@@ -814,6 +816,8 @@ int fabrics_discovery(const char *desc, int argc, char **argv, bool connect)
 	if (ret)
 		return ret;
 
+	traddr = (char *)fa.traddr;
+	host_traddr = (char *)fa.host_traddr;
 	ret = libnvmf_host_get_ids(ctx, fa.hostnqn, fa.hostid, &hnqn, &hid);
 	if (ret) {
 		nvme_show_error("failed to determine hostnqn/hostid: %s",
