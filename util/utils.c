@@ -129,6 +129,9 @@ unsigned char *read_binary_file(char *data_dir_path, const char *bin_path,
 	/* Validate we read data */
 	if (n_data != (size_t)*buffer_size) {
 		nvme_show_result("\nFailed to read %ld bytes from %s", *buffer_size, file_path);
+		free(buffer);
+		if (file_path != bin_path)
+			free(file_path);
 		return NULL;
 	}
 
